@@ -74,10 +74,8 @@ By default, the module classes are not loaded automatically. You can autoload yo
 - [All Contributors](../../contributors)
 
 ## Mark Gregory
-
 Mark Gregory is a freelance web developer specialising on the Laravel framework and Apple Application Development. visit [my website](https://absdev.net).
 
 
 ## License
-
 The MIT License (MIT). Please see [License File](LICENSE.md) for more information.
