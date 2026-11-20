@@ -46,7 +46,7 @@
   "extra": {
     "laravel": {
       "providers": [
-        "absev\\Modules\\LaravelModulesServiceProvider"
+        "absdev\\Modules\\LaravelModulesServiceProvider"
       ],
       "aliases": {
         "Module": "absdev\\Modules\\Facades\\Module"

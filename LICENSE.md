@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Abbey Software Development Limited
 
-Copyright (c) 2026 Mark Gregory <mark.gregory@absev.net>
+Copyright (c) 2026 Mark Gregory <mark.gregory@absdev.net>
 
 > Permission is hereby granted, free of charge, to any person obtaining a copy
 > of this software and associated documentation files (the "Software"), to deal
