@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace mpba\Modules\DevelopmentSupport\Entities;
+namespace absdev\Modules\DevelopmentSupport\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 

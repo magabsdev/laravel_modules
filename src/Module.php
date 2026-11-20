@@ -1,6 +1,6 @@
 <?php
 
-namespace mpba\Modules;
+namespace absdev\Modules;
 
 use Illuminate\Cache\CacheManager;
 use Illuminate\Container\Container;
@@ -10,7 +10,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Illuminate\Support\Traits\Macroable;
 use Illuminate\Translation\Translator;
-use mpba\Modules\Contracts\ActivatorInterface;
+use absdev\Modules\Contracts\ActivatorInterface;
 
 abstract class Module
 {
@@ -371,8 +371,8 @@ abstract class Module
     protected function isLoadFilesOnBoot(): bool
     {
         return config('modules.register.files', 'register') === 'boot' &&
-            // force register method if option == boot && app is MPBA CMS
-            ! class_exists('\Modules\Core\Foundation\MPBACms');
+            // force register method if option == boot && app is absdev CMS
+            ! class_exists('\Modules\Core\Foundation\absdevCms');
     }
 
     private function flushCache(): void

@@ -1,8 +1,8 @@
 # The MIT License (MIT)
 
-Copyright (c) 2014 Pingpong Labs
+Copyright (c) 2026 Abbey Software Development Limited
 
-Copyright (c) 2026 Mark Gregory <mark.gregory@mpba.co.uk>
+Copyright (c) 2026 Mark Gregory <mark.gregory@absev.net>
 
 > Permission is hereby granted, free of charge, to any person obtaining a copy
 > of this software and associated documentation files (the "Software"), to deal

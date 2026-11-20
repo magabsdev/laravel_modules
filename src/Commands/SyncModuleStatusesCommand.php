@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace mpba\Modules\Commands;
+namespace absdev\Modules\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
-use mpba\Modules\DevelopmentSupport\Entities\ModuleStatus;
+use absdev\Modules\DevelopmentSupport\Entities\ModuleStatus;
 
 
 /**

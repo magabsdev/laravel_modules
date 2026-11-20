@@ -1,6 +1,6 @@
 <?php
 
-namespace mpba\Modules\Routing;
+namespace absdev\Modules\Routing;
 
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Bus\DispatchesJobs;

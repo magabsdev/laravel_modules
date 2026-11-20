@@ -1,9 +1,9 @@
 <?php
 
-namespace mpba\Modules\Commands;
+namespace absdev\Modules\Commands;
 
 use Illuminate\Console\Command;
-use mpba\Modules\Traits\ModuleCommandTrait;
+use absdev\Modules\Traits\ModuleCommandTrait;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
 

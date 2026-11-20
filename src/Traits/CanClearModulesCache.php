@@ -1,6 +1,6 @@
 <?php
 
-namespace mpba\Modules\Traits;
+namespace absdev\Modules\Traits;
 
 trait CanClearModulesCache
 {

@@ -1,10 +1,10 @@
 <?php
 
-namespace mpba\Modules\Commands;
+namespace absdev\Modules\Commands;
 
 use Illuminate\Console\Command;
-use mpba\Modules\Migrations\Migrator;
-use mpba\Modules\Publishing\MigrationPublisher;
+use absdev\Modules\Migrations\Migrator;
+use absdev\Modules\Publishing\MigrationPublisher;
 use Symfony\Component\Console\Input\InputArgument;
 
 class PublishMigrationCommand extends Command
@@ -46,7 +46,7 @@ class PublishMigrationCommand extends Command
     /**
      * Publish migration for the specified module.
      *
-     * @param  \mpba\Modules\Module  $module
+     * @param  \absdev\Modules\Module  $module
      */
     public function publish($module)
     {

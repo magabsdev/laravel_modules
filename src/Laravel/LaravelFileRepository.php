@@ -1,8 +1,8 @@
 <?php
 
-namespace mpba\Modules\Laravel;
+namespace absdev\Modules\Laravel;
 
-use mpba\Modules\FileRepository;
+use absdev\Modules\FileRepository;
 
 class LaravelFileRepository extends FileRepository
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace mpba\Modules;
+namespace absdev\Modules;
 
 use Countable;
 use Illuminate\Cache\CacheManager;
@@ -11,11 +11,11 @@ use Illuminate\Contracts\Routing\UrlGenerator;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
 use Illuminate\Support\Traits\Macroable;
-use mpba\Modules\Contracts\RepositoryInterface;
-use mpba\Modules\Exceptions\InvalidAssetPath;
-use mpba\Modules\Exceptions\ModuleNotFoundException;
-use mpba\Modules\Process\Installer;
-use mpba\Modules\Process\Updater;
+use absdev\Modules\Contracts\RepositoryInterface;
+use absdev\Modules\Exceptions\InvalidAssetPath;
+use absdev\Modules\Exceptions\ModuleNotFoundException;
+use absdev\Modules\Process\Installer;
+use absdev\Modules\Process\Updater;
 
 abstract class FileRepository implements Countable, RepositoryInterface
 {
@@ -129,7 +129,7 @@ abstract class FileRepository implements Countable, RepositoryInterface
      * @param  Container  $app
      * @param  string  $args
      * @param  string  $path
-     * @return \mpba\Modules\Module
+     * @return \absdev\Modules\Module
      */
     abstract protected function createModule(...$args);
 
@@ -453,7 +453,7 @@ abstract class FileRepository implements Countable, RepositoryInterface
     /**
      * Get module used for cli session.
      *
-     * @throws \mpba\Modules\Exceptions\ModuleNotFoundException
+     * @throws \absdev\Modules\Exceptions\ModuleNotFoundException
      */
     public function getUsedNow(): string
     {
@@ -519,7 +519,7 @@ abstract class FileRepository implements Countable, RepositoryInterface
      * @param  string  $name
      * @return void
      *
-     * @throws \mpba\Modules\Exceptions\ModuleNotFoundException
+     * @throws \absdev\Modules\Exceptions\ModuleNotFoundException
      */
     public function enable($name)
     {
@@ -532,7 +532,7 @@ abstract class FileRepository implements Countable, RepositoryInterface
      * @param  string  $name
      * @return void
      *
-     * @throws \mpba\Modules\Exceptions\ModuleNotFoundException
+     * @throws \absdev\Modules\Exceptions\ModuleNotFoundException
      */
     public function disable($name)
     {

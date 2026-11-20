@@ -1,6 +1,6 @@
 <?php
 
-namespace mpba\Modules\Contracts;
+namespace absdev\Modules\Contracts;
 
 interface RunableInterface
 {

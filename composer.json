@@ -1,20 +1,18 @@
 {
-  "name": "mpba/laravel-modules",
-  "description": "Laravel Module management",
-  "version":"13.0.0",
+  "name": "absdev/laravel-modules",
+  "description": "Laravel Module Management",
+  "version":"1.0.0",
   "keywords": [
     "modules",
     "laravel",
-    "mpba",
-    "module",
     "rad"
   ],
   "license": "MIT",
   "authors": [
     {
       "name": "Mark Gregory",
-      "email": "mark.gregory@mpba.co.uk",
-      "homepage": "https://mpba.co.uk",
+      "email": "mark.gregory@absdev.net",
+      "homepage": "https://absdev.net",
       "role": "Developer"
     }
   ],
@@ -48,10 +46,10 @@
   "extra": {
     "laravel": {
       "providers": [
-        "mpba\\Modules\\LaravelModulesServiceProvider"
+        "absev\\Modules\\LaravelModulesServiceProvider"
       ],
       "aliases": {
-        "Module": "mpba\\Modules\\Facades\\Module"
+        "Module": "absdev\\Modules\\Facades\\Module"
       }
     },
     "branch-alias": {

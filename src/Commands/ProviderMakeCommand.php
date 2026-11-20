@@ -1,12 +1,12 @@
 <?php
 
-namespace mpba\Modules\Commands;
+namespace absdev\Modules\Commands;
 
 use Illuminate\Support\Str;
-use mpba\Modules\Module;
-use mpba\Modules\Support\Config\GenerateConfigReader;
-use mpba\Modules\Support\Stub;
-use mpba\Modules\Traits\ModuleCommandTrait;
+use absdev\Modules\Module;
+use absdev\Modules\Support\Config\GenerateConfigReader;
+use absdev\Modules\Support\Stub;
+use absdev\Modules\Traits\ModuleCommandTrait;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
 

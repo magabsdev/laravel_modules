@@ -1,9 +1,9 @@
 <?php
 
-namespace mpba\Modules;
+namespace absdev\Modules;
 
-use mpba\Modules\Contracts\RepositoryInterface;
-use mpba\Modules\Support\Stub;
+use absdev\Modules\Contracts\RepositoryInterface;
+use absdev\Modules\Support\Stub;
 
 class LumenModulesServiceProvider extends ModulesServiceProvider
 {

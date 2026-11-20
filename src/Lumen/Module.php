@@ -1,9 +1,9 @@
 <?php
 
-namespace mpba\Modules\Lumen;
+namespace absdev\Modules\Lumen;
 
 use Illuminate\Support\Str;
-use mpba\Modules\Module as BaseModule;
+use absdev\Modules\Module as BaseModule;
 
 class Module extends BaseModule
 {

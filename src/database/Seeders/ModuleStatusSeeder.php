@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace mpba\Modules\database\Seeders;
+namespace absdev\Modules\database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
-use mpba\Modules\DevelopmentSupport\Entities\ModuleStatus;
+use absdev\Modules\DevelopmentSupport\Entities\ModuleStatus;
 
 class ModuleStatusSeeder extends Seeder
 {

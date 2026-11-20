@@ -1,10 +1,10 @@
 <?php
 
-namespace mpba\Modules\Commands;
+namespace absdev\Modules\Commands;
 
 use Illuminate\Console\Command;
-use mpba\Modules\Module;
-use mpba\Modules\Publishing\AssetPublisher;
+use absdev\Modules\Module;
+use absdev\Modules\Publishing\AssetPublisher;
 use Symfony\Component\Console\Input\InputArgument;
 
 class PublishCommand extends Command

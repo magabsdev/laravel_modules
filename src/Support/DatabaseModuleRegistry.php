@@ -1,14 +1,14 @@
 <?php
 
-namespace mpba\Modules\Support;
+namespace absdev\Modules\Support;
 
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
-use mpba\Modules\Contracts\RepositoryInterface;
-use mpba\Modules\DevelopmentSupport\Entities\ModuleStatus;
-use mpba\Modules\Module;
+use absdev\Modules\Contracts\RepositoryInterface;
+use absdev\Modules\DevelopmentSupport\Entities\ModuleStatus;
+use absdev\Modules\Module;
 use RuntimeException;
 
 class DatabaseModuleRegistry
@@ -361,7 +361,7 @@ class DatabaseModuleRegistry
         $composer = $this->composerData($module);
         $name = $composer['name'] ?? '';
 
-        return Str::startsWith($name, 'mpba/') || $name === '' ? 'MPBA' : 'Third-party';
+        return Str::startsWith($name, 'absdev/') || $name === '' ? 'absdev' : 'Third-party';
     }
 
     protected function author(Module $module): ?string
@@ -372,7 +372,7 @@ class DatabaseModuleRegistry
             return $authors[0]['name'];
         }
 
-        return 'MPBA';
+        return 'absdev';
     }
 
     protected function namespace(Module $module): ?string

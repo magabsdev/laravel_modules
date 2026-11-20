@@ -1,11 +1,11 @@
 <?php
 
-namespace mpba\Modules\Commands;
+namespace absdev\Modules\Commands;
 
 use Illuminate\Console\Command;
-use mpba\Modules\Exceptions\FileAlreadyExistException;
-use mpba\Modules\Generators\FileGenerator;
-use mpba\Modules\Module;
+use absdev\Modules\Exceptions\FileAlreadyExistException;
+use absdev\Modules\Generators\FileGenerator;
+use absdev\Modules\Module;
 
 abstract class GeneratorCommand extends Command
 {

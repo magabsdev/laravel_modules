@@ -1,10 +1,10 @@
 <?php
 
-namespace mpba\Modules\Process;
+namespace absdev\Modules\Process;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
-use mpba\Modules\Contracts\RepositoryInterface;
+use absdev\Modules\Contracts\RepositoryInterface;
 use Symfony\Component\Process\Process;
 
 class Installer
@@ -26,7 +26,7 @@ class Installer
     /**
      * The module repository instance.
      *
-     * @var mpba\Modules\Contracts\RepositoryInterface
+     * @var absdev\Modules\Contracts\RepositoryInterface
      */
     protected $repository;
 

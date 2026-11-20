@@ -1,9 +1,9 @@
 <?php
 
-namespace mpba\Modules\Generators;
+namespace absdev\Modules\Generators;
 
 use Illuminate\Filesystem\Filesystem;
-use mpba\Modules\Exceptions\FileAlreadyExistException;
+use absdev\Modules\Exceptions\FileAlreadyExistException;
 
 class FileGenerator extends Generator
 {

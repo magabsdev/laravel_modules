@@ -1,8 +1,8 @@
 <?php
 
-namespace mpba\Modules\Contracts;
+namespace absdev\Modules\Contracts;
 
-use mpba\Modules\Module;
+use absdev\Modules\Module;
 
 interface ActivatorInterface
 {

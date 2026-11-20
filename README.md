@@ -73,9 +73,9 @@ By default, the module classes are not loaded automatically. You can autoload yo
 - [gravitano](https://github.com/gravitano)
 - [All Contributors](../../contributors)
 
-## About Nicolas Widart
+## Mark Gregory
 
-Nicolas Widart is a freelance web developer specialising on the Laravel framework. View all my packages [on my website](https://nwidart.com/), or visit [my website](https://nicolaswidart.com).
+Mark Gregory is a freelance web developer specialising on the Laravel framework and Apple Application Development. visit [my website](https://absdev.net).
 
 
 ## License

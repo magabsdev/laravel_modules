@@ -1,8 +1,8 @@
 <?php
 
-namespace mpba\Modules\Process;
+namespace absdev\Modules\Process;
 
-use mpba\Modules\Module;
+use absdev\Modules\Module;
 
 class Updater extends Runner
 {

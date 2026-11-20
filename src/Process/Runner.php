@@ -1,9 +1,9 @@
 <?php
 
-namespace mpba\Modules\Process;
+namespace absdev\Modules\Process;
 
-use mpba\Modules\Contracts\RepositoryInterface;
-use mpba\Modules\Contracts\RunableInterface;
+use absdev\Modules\Contracts\RepositoryInterface;
+use absdev\Modules\Contracts\RunableInterface;
 
 class Runner implements RunableInterface
 {

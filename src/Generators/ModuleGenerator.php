@@ -1,16 +1,16 @@
 <?php
 
-namespace mpba\Modules\Generators;
+namespace absdev\Modules\Generators;
 
 use Illuminate\Config\Repository as Config;
 use Illuminate\Console\Command as Console;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
-use mpba\Modules\Contracts\ActivatorInterface;
-use mpba\Modules\FileRepository;
-use mpba\Modules\Module;
-use mpba\Modules\Support\Config\GenerateConfigReader;
-use mpba\Modules\Support\Stub;
+use absdev\Modules\Contracts\ActivatorInterface;
+use absdev\Modules\FileRepository;
+use absdev\Modules\Module;
+use absdev\Modules\Support\Config\GenerateConfigReader;
+use absdev\Modules\Support\Stub;
 
 class ModuleGenerator extends Generator
 {

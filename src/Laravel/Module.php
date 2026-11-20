@@ -1,12 +1,12 @@
 <?php
 
-namespace mpba\Modules\Laravel;
+namespace absdev\Modules\Laravel;
 
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Foundation\AliasLoader;
 use Illuminate\Foundation\ProviderRepository;
 use Illuminate\Support\Str;
-use mpba\Modules\Module as BaseModule;
+use absdev\Modules\Module as BaseModule;
 
 class Module extends BaseModule
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace mpba\Modules\Support;
+namespace absdev\Modules\Support;
 
 class Stub
 {

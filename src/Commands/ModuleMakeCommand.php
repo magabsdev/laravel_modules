@@ -1,10 +1,10 @@
 <?php
 
-namespace mpba\Modules\Commands;
+namespace absdev\Modules\Commands;
 
 use Illuminate\Console\Command;
-use mpba\Modules\Contracts\ActivatorInterface;
-use mpba\Modules\Generators\ModuleGenerator;
+use absdev\Modules\Contracts\ActivatorInterface;
+use absdev\Modules\Generators\ModuleGenerator;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
 

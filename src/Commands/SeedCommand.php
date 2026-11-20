@@ -1,15 +1,15 @@
 <?php
 
-namespace mpba\Modules\Commands;
+namespace absdev\Modules\Commands;
 
 use ErrorException;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Support\Str;
-use mpba\Modules\Contracts\RepositoryInterface;
-use mpba\Modules\Module;
-use mpba\Modules\Support\Config\GenerateConfigReader;
-use mpba\Modules\Traits\ModuleCommandTrait;
+use absdev\Modules\Contracts\RepositoryInterface;
+use absdev\Modules\Module;
+use absdev\Modules\Support\Config\GenerateConfigReader;
+use absdev\Modules\Traits\ModuleCommandTrait;
 use RuntimeException;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;

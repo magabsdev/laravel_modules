@@ -1,7 +1,7 @@
 <?php
 
-use mpba\Modules\Activators\DatabaseActivator;
-use mpba\Modules\Activators\FileActivator;
+use absdev\Modules\Activators\DatabaseActivator;
+use absdev\Modules\Activators\FileActivator;
 
 
 return [
@@ -28,7 +28,7 @@ return [
 
     'stubs' => [
         'enabled' => false,
-        'path' => base_path() . '/Vendors/mpba/laravel-modules/src/Commands/stubs',
+        'path' => base_path() . '/Vendors/absdev/laravel-modules/src/Commands/stubs',
         'files' => [
             'routes/web' => 'Routes/web.php',
             'routes/api' => 'Routes/api.php',
@@ -163,7 +163,7 @@ return [
         'Vendors' => 'mpba',
         'author' => [
             'name' => 'Mark Gregory',
-            'email' => 'mark.gregory@mpba.co.uk',
+            'email' => 'mark.gregory@absdev.net',
         ],
     ],
     /*

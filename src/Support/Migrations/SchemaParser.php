@@ -1,6 +1,6 @@
 <?php
 
-namespace mpba\Modules\Support\Migrations;
+namespace absdev\Modules\Support\Migrations;
 
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Arr;

@@ -1,9 +1,9 @@
 <?php
 
-namespace mpba\Modules\Providers;
+namespace absdev\Modules\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use mpba\Modules\Contracts\RepositoryInterface;
+use absdev\Modules\Contracts\RepositoryInterface;
 
 class BootstrapServiceProvider extends ServiceProvider
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace mpba\Modules\Exceptions;
+namespace absdev\Modules\Exceptions;
 
 class InvalidAssetPath extends \Exception
 {

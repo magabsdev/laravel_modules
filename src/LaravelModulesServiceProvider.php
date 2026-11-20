@@ -1,10 +1,10 @@
 <?php
 
-namespace mpba\Modules;
+namespace absdev\Modules;
 
-use mpba\Modules\Contracts\RepositoryInterface;
-use mpba\Modules\Exceptions\InvalidActivatorClass;
-use mpba\Modules\Support\Stub;
+use absdev\Modules\Contracts\RepositoryInterface;
+use absdev\Modules\Exceptions\InvalidActivatorClass;
+use absdev\Modules\Support\Stub;
 
 class LaravelModulesServiceProvider extends ModulesServiceProvider
 {
@@ -41,7 +41,7 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
         $this->setupStubPath();
         $this->registerProviders();
 
-        $this->app->singleton(\mpba\Modules\Support\DatabaseModuleRegistry::class);
+        $this->app->singleton(\absdev\Modules\Support\DatabaseModuleRegistry::class);
     }
 
     /**

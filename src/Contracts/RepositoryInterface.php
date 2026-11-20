@@ -1,11 +1,11 @@
 <?php
 
-namespace mpba\Modules\Contracts;
+namespace absdev\Modules\Contracts;
 
 use Illuminate\Filesystem\Filesystem;
-use mpba\Modules\Collection;
-use mpba\Modules\Exceptions\ModuleNotFoundException;
-use mpba\Modules\Module;
+use absdev\Modules\Collection;
+use absdev\Modules\Exceptions\ModuleNotFoundException;
+use absdev\Modules\Module;
 
 interface RepositoryInterface
 {

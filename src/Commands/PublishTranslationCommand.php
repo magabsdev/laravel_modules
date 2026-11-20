@@ -1,10 +1,10 @@
 <?php
 
-namespace mpba\Modules\Commands;
+namespace absdev\Modules\Commands;
 
 use Illuminate\Console\Command;
-use mpba\Modules\Module;
-use mpba\Modules\Publishing\LangPublisher;
+use absdev\Modules\Module;
+use absdev\Modules\Publishing\LangPublisher;
 use Symfony\Component\Console\Input\InputArgument;
 
 class PublishTranslationCommand extends Command

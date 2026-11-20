@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use mpba\Modules\Http\Controllers\ModuleControlController;
+use absdev\Modules\Http\Controllers\ModuleControlController;
 
 Route::middleware(config('modules.admin.middleware', ['web', 'auth']))
     ->prefix(config('modules.admin.prefix', 'admin/modules'))

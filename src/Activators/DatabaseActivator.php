@@ -1,11 +1,11 @@
 <?php
 
-namespace mpba\Modules\Activators;
+namespace absdev\Modules\Activators;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use mpba\Modules\Contracts\ActivatorInterface;
-use mpba\Modules\Module;
+use absdev\Modules\Contracts\ActivatorInterface;
+use absdev\Modules\Module;
 
 class DatabaseActivator implements ActivatorInterface
 {

@@ -1,10 +1,10 @@
 <?php
 
-namespace mpba\Modules\Commands;
+namespace absdev\Modules\Commands;
 
 use Illuminate\Console\Command;
-use mpba\Modules\Migrations\Migrator;
-use mpba\Modules\Module;
+use absdev\Modules\Migrations\Migrator;
+use absdev\Modules\Module;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
 
@@ -25,7 +25,7 @@ class MigrateCommand extends Command
     protected $description = 'Migrate the migrations from the specified module or from all modules.';
 
     /**
-     * @var mpba\Modules\Contracts\RepositoryInterface
+     * @var absdev\Modules\Contracts\RepositoryInterface
      */
     protected $module;
 

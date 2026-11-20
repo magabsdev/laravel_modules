@@ -1,10 +1,10 @@
 <?php
 
-namespace mpba\Modules;
+namespace absdev\Modules;
 
 use Illuminate\Filesystem\Filesystem;
 use \Illuminate\Support\Collection;
-use mpba\Modules\Exceptions\InvalidJsonException;
+use absdev\Modules\Exceptions\InvalidJsonException;
 
 class Json
 {

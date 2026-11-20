@@ -15,7 +15,7 @@
         $secondaryFilters = [
             'core' => 'Core',
             'optional' => 'Optional',
-            'mpba' => 'Installed by MPBA',
+            'absdev' => 'Installed by absdev',
             'third-party' => 'Third-party',
         ];
 

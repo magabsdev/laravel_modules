@@ -1,5 +1,5 @@
 <?php
 
-namespace mpba\Modules\Generators;
+namespace absdev\Modules\Generators;
 
 abstract class Generator {}

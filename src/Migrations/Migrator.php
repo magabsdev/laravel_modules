@@ -1,12 +1,12 @@
 <?php
 
-namespace mpba\Modules\Migrations;
+namespace absdev\Modules\Migrations;
 
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
-use mpba\Modules\Module;
-use mpba\Modules\Support\Config\GenerateConfigReader;
+use absdev\Modules\Module;
+use absdev\Modules\Support\Config\GenerateConfigReader;
 
 class Migrator
 {

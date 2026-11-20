@@ -1,5 +1,5 @@
 <?php
-namespace mpba\Modules\Support\Config;
+namespace absdev\Modules\Support\Config;
 class GenerateConfigReader
 {
     public static function read(string $value): GeneratorPath

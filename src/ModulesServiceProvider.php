@@ -1,12 +1,12 @@
 <?php
 
-namespace mpba\Modules;
+namespace absdev\Modules;
 
 use Illuminate\Support\ServiceProvider;
-use mpba\Modules\Contracts\RepositoryInterface;
-use mpba\Modules\Providers\BootstrapServiceProvider;
-use mpba\Modules\Providers\ConsoleServiceProvider;
-use mpba\Modules\Providers\ContractsServiceProvider;
+use absdev\Modules\Contracts\RepositoryInterface;
+use absdev\Modules\Providers\BootstrapServiceProvider;
+use absdev\Modules\Providers\ConsoleServiceProvider;
+use absdev\Modules\Providers\ContractsServiceProvider;
 
 abstract class ModulesServiceProvider extends ServiceProvider
 {

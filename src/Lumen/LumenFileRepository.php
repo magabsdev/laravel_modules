@@ -1,8 +1,8 @@
 <?php
 
-namespace mpba\Modules\Lumen;
+namespace absdev\Modules\Lumen;
 
-use mpba\Modules\FileRepository;
+use absdev\Modules\FileRepository;
 
 class LumenFileRepository extends FileRepository
 {

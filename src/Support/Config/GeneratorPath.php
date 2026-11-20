@@ -1,6 +1,6 @@
 <?php
 
-namespace mpba\Modules\Support\Config;
+namespace absdev\Modules\Support\Config;
 
 class GeneratorPath
 {

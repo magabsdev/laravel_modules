@@ -1,10 +1,10 @@
 <?php
 
-namespace mpba\Modules\Commands;
+namespace absdev\Modules\Commands;
 
 use Illuminate\Console\Command;
-use mpba\Modules\Migrations\Migrator;
-use mpba\Modules\Traits\MigrationLoaderTrait;
+use absdev\Modules\Migrations\Migrator;
+use absdev\Modules\Traits\MigrationLoaderTrait;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
 
@@ -27,7 +27,7 @@ class MigrateResetCommand extends Command
     protected $description = 'Reset the modules migrations.';
 
     /**
-     * @var mpba\Modules\Contracts\RepositoryInterface
+     * @var absdev\Modules\Contracts\RepositoryInterface
      */
     protected $module;
 

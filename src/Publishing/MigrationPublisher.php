@@ -1,8 +1,8 @@
 <?php
 
-namespace mpba\Modules\Publishing;
+namespace absdev\Modules\Publishing;
 
-use mpba\Modules\Migrations\Migrator;
+use absdev\Modules\Migrations\Migrator;
 
 class MigrationPublisher extends AssetPublisher
 {

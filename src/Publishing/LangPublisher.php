@@ -1,8 +1,8 @@
 <?php
 
-namespace mpba\Modules\Publishing;
+namespace absdev\Modules\Publishing;
 
-use  mpba\Modules\Support\Config\GenerateConfigReader;
+use  absdev\Modules\Support\Config\GenerateConfigReader;
 
 class LangPublisher extends Publisher
 {

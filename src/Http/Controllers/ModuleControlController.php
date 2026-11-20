@@ -1,6 +1,6 @@
 <?php
 
-namespace mpba\Modules\Http\Controllers;
+namespace absdev\Modules\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -8,7 +8,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
-use mpba\Modules\Support\DatabaseModuleRegistry;
+use absdev\Modules\Support\DatabaseModuleRegistry;
 use RuntimeException;
 
 class ModuleControlController extends Controller
@@ -21,7 +21,7 @@ class ModuleControlController extends Controller
     {
         $search = trim((string) $request->query('search', ''));
         $filter = (string) $request->query('filter', $request->query('status', 'all'));
-        $filter = in_array($filter, ['all', 'enabled', 'disabled', 'core', 'optional', 'mpba', 'third-party', 'updates', 'missing-dependencies'], true) ? $filter : 'all';
+        $filter = in_array($filter, ['all', 'enabled', 'disabled', 'core', 'optional', 'absdev', 'third-party', 'updates', 'missing-dependencies'], true) ? $filter : 'all';
         $sort = (string) $request->query('sort', 'order');
         $sort = in_array($sort, ['order', 'name', 'status', 'version', 'updated'], true) ? $sort : 'order';
         $perPage = 4;
@@ -156,7 +156,7 @@ class ModuleControlController extends Controller
             'disabled' => $modules->where('enabled', false)->values(),
             'core' => $modules->filter(fn (array $module): bool => strcasecmp((string) $module['category'], 'Core') === 0)->values(),
             'optional' => $modules->filter(fn (array $module): bool => strcasecmp((string) $module['category'], 'Optional') === 0)->values(),
-            'mpba' => $modules->filter(fn (array $module): bool => strcasecmp((string) $module['vendor_type'], 'MPBA') === 0)->values(),
+            'absdev' => $modules->filter(fn (array $module): bool => strcasecmp((string) $module['vendor_type'], 'absdev') === 0)->values(),
             'third-party' => $modules->filter(fn (array $module): bool => strcasecmp((string) $module['vendor_type'], 'Third-party') === 0)->values(),
             'updates' => $modules->where('has_update', true)->values(),
             'missing-dependencies' => $modules->where('has_missing_dependencies', true)->values(),
@@ -188,7 +188,7 @@ class ModuleControlController extends Controller
             'missing' => $modules->where('has_missing_dependencies', true)->count(),
             'core' => $modules->filter(fn (array $module): bool => strcasecmp((string) $module['category'], 'Core') === 0)->count(),
             'optional' => $modules->filter(fn (array $module): bool => strcasecmp((string) $module['category'], 'Optional') === 0)->count(),
-            'mpba' => $modules->filter(fn (array $module): bool => strcasecmp((string) $module['vendor_type'], 'MPBA') === 0)->count(),
+            'absdev' => $modules->filter(fn (array $module): bool => strcasecmp((string) $module['vendor_type'], 'absdev') === 0)->count(),
             'third_party' => $modules->filter(fn (array $module): bool => strcasecmp((string) $module['vendor_type'], 'Third-party') === 0)->count(),
         ];
     }

@@ -1,12 +1,12 @@
 <?php
 
-namespace mpba\Modules\Publishing;
+namespace absdev\Modules\Publishing;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
-use mpba\Modules\Contracts\PublisherInterface;
-use mpba\Modules\Contracts\RepositoryInterface;
-use mpba\Modules\Module;
+use absdev\Modules\Contracts\PublisherInterface;
+use absdev\Modules\Contracts\RepositoryInterface;
+use absdev\Modules\Module;
 
 abstract class Publisher implements PublisherInterface
 {
@@ -20,7 +20,7 @@ abstract class Publisher implements PublisherInterface
     /**
      * The modules repository instance.
      *
-     * @var mpba\Modules\Contracts\RepositoryInterface
+     * @var absdev\Modules\Contracts\RepositoryInterface
      */
     protected $repository;
 
@@ -87,7 +87,7 @@ abstract class Publisher implements PublisherInterface
     /**
      * Get module instance.
      *
-     * @return \mpba\Modules\Module
+     * @return \absdev\Modules\Module
      */
     public function getModule()
     {
@@ -109,7 +109,7 @@ abstract class Publisher implements PublisherInterface
     /**
      * Get modules repository instance.
      *
-     * @return mpba\Modules\Contracts\RepositoryInterface
+     * @return absdev\Modules\Contracts\RepositoryInterface
      */
     public function getRepository()
     {
