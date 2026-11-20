@@ -22,7 +22,7 @@
 | 12.0        | ^12.0               |
 | 12.0        | ^13.0               |
 
-`mpba/laravel-modules` is a Laravel package which created to manage your large Laravel app using modules. Module is like a Laravel package, it has some views, controllers or models. This package is supported and tested in Laravel 8.
+`absdev/laravel-modules` is a Laravel package which created to manage your large Laravel app using modules. Module is like a Laravel package, it has some views, controllers or models. This package is supported and tested in Laravel 8.
 
 This package is a re-published, re-organised and maintained version of [pingpong/modules](https://github.com/pingpong-labs/modules), which isn't maintained anymore. This package is used in [AsgardCMS](https://asgardcms.com/).
 
@@ -35,7 +35,7 @@ Find out why you should use this package in the article: [Writing modular applic
 To install through Composer, by run the following command:
 
 ``` bash
-composer require mpba/laravel-modules
+composer require absdev/laravel-modules
 ```
 
 The package will automatically register a service provider and alias.
@@ -43,7 +43,7 @@ The package will automatically register a service provider and alias.
 Optionally, publish the package's configuration file by running:
 
 ``` bash
-php artisan vendor:publish --provider="mpba\Modules\LaravelModulesServiceProvider"
+php artisan vendor:publish --provider="absdev\Modules\LaravelModulesServiceProvider"
 ```
 
 ### Autoloading

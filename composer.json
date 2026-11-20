@@ -31,7 +31,7 @@
   },
   "autoload": {
     "psr-4": {
-      "mpba\\Modules\\": "src"
+      "absdev\\Modules\\": "src"
     },
     "files": [
       "src/helpers.php"
@@ -39,7 +39,7 @@
   },
   "autoload-dev": {
     "psr-4": {
-      "mpba\\Modules\\Tests\\": "tests",
+      "absdev\\Modules\\Tests\\": "tests",
       "Modules\\Recipe\\": "tests/stubs/valid/Recipe"
     }
   },

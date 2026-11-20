@@ -160,7 +160,7 @@ return [
     */
 
     'composer' => [
-        'Vendors' => 'mpba',
+        'Vendors' => 'absdev',
         'author' => [
             'name' => 'Mark Gregory',
             'email' => 'mark.gregory@absdev.net',
