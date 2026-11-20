@@ -68,7 +68,6 @@ By default, the module classes are not loaded automatically. You can autoload yo
 
 
 ## Credits
-
 - [Nicolas Widart](https://github.com/nwidart)
 - [gravitano](https://github.com/gravitano)
 - [All Contributors](../../contributors)
