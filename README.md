@@ -1,34 +1,19 @@
 # Laravel-Modules
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/nwidart/laravel-modules.svg?style=flat-square)](https://packagist.org/packages/nwidart/laravel-modules)
-[![Software License](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE.md)
-[![Build Status](https://img.shields.io/travis/nWidart/laravel-modules/master.svg?style=flat-square)](https://travis-ci.org/nWidart/laravel-modules)
-[![Scrutinizer Coverage](https://img.shields.io/scrutinizer/coverage/g/nWidart/laravel-modules.svg?maxAge=86400&style=flat-square)](https://scrutinizer-ci.com/g/nWidart/laravel-modules/?branch=master)
-[![Quality Score](https://img.shields.io/scrutinizer/g/nWidart/laravel-modules.svg?style=flat-square)](https://scrutinizer-ci.com/g/nWidart/laravel-modules)
-[![Total Downloads](https://img.shields.io/packagist/dt/nwidart/laravel-modules.svg?style=flat-square)](https://packagist.org/packages/nwidart/laravel-modules)
+[![Latest Version](https://img.shields.io/packagist/v/absdev/laravel-modules.svg)](https://packagist.org/packages/absdev/laravel-modules)
+[![Downloads](https://img.shields.io/packagist/dt/absdev/laravel-modules.svg)](https://packagist.org/packages/absdev/laravel-modules)
+[![PHP](https://img.shields.io/packagist/dependency-v/absdev/laravel-modules/php.svg)](https://packagist.org/packages/absdev/laravel-modules)
+[![License](https://img.shields.io/packagist/l/absdev/laravel-modules.svg)](https://packagist.org/packages/absdev/laravel-modules)
 
 | **Laravel** | **laravel-modules** |
 |-------------|---------------------|
-| 5.4         | ^1.0                |
-| 5.5         | ^2.0                |
-| 5.6         | ^3.0                |
-| 5.7         | ^4.0                |
-| 5.8         | ^5.0                |
-| 6.0         | ^6.0                |
-| 7.0         | ^7.0                |
-| 9.0         | ^9.0                |
-| 10.0        | ^10.0               |
-| 11.0        | ^11.0               |
-| 12.0        | ^12.0               |
-| 12.0        | ^13.0               |
+| 13.0        | ^13.0               |
 
 `absdev/laravel-modules` is a Laravel package which created to manage your large Laravel app using modules. Module is like a Laravel package, it has some views, controllers or models. This package is supported and tested in Laravel 8.
 
-This package is a re-published, re-organised and maintained version of [pingpong/modules](https://github.com/pingpong-labs/modules), which isn't maintained anymore. This package is used in [AsgardCMS](https://asgardcms.com/).
+This package is a re-published, re-organised and maintained version of [pingpong/modules](https://github.com/pingpong-labs/modules), which isn't maintained anymore.
 
 With one big added bonus that the original package didn't have: **tests**.
-
-Find out why you should use this package in the article: [Writing modular applications with laravel-modules](https://nicolaswidart.com/blog/writing-modular-applications-with-laravel-modules).
 
 ## Install
 
