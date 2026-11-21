@@ -1,7 +1,6 @@
 {
     "name": "absdev/laravel-modules",
     "description": "Laravel Module Management",
-    "version" : "1.0.6",
     "keywords": [
         "modules",
         "laravel",
