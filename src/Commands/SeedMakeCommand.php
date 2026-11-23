@@ -14,7 +14,7 @@ class SeedMakeCommand extends GeneratorCommand
 {
     use CanClearModulesCache, ModuleCommandTrait;
 
-    protected $argumentName = 'name';
+    protected string $argumentName = 'name';
 
     /**
      * The console command name.

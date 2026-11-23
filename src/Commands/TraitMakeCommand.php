@@ -16,7 +16,7 @@ class TraitMakeCommand extends GeneratorCommand
 
     protected $description = 'Generate a trait for the specified module.';
 
-    protected $argumentName = 'module';
+    protected string $argumentName = 'module';
 
     public function getDefaultNamespace(): string
     {

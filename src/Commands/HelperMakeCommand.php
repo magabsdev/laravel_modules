@@ -17,7 +17,7 @@ class HelperMakeCommand extends GeneratorCommand
 
     protected $description = 'Generate Helpers/helper.php for the specified module.';
 
-    protected $argumentName = 'module';
+    protected string $argumentName = 'module';
 
     public function getDefaultNamespace(): string
     {

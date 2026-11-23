@@ -21,7 +21,7 @@ class ComponentMakeCommand extends GeneratorCommand
 
     protected $description = 'Generate a component for the specified module.';
 
-    protected $argumentName = 'module';
+    protected string $argumentName = 'module';
 
     public function __construct(Filesystem $files)
     {

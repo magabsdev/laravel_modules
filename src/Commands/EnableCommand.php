@@ -55,7 +55,7 @@ class EnableCommand extends Command
      *
      * @return void
      */
-    public function enableAll()
+    public function enableAll(): void
     {
         /** @var Modules $modules */
         $modules = $this->laravel['modules']->all();
@@ -76,7 +76,7 @@ class EnableCommand extends Command
      *
      * @return array
      */
-    protected function getArguments()
+    protected function getArguments(): array
     {
         return [
             ['module', InputArgument::OPTIONAL, 'Module name.'],

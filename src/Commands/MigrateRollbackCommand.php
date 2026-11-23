@@ -58,7 +58,7 @@ class MigrateRollbackCommand extends Command
     /**
      * Rollback migration from the specified module.
      */
-    public function rollback($module)
+    public function rollback($module): void
     {
         if (is_string($module)) {
             $module = $this->module->findOrFail($module);
@@ -90,7 +90,7 @@ class MigrateRollbackCommand extends Command
      *
      * @return array
      */
-    protected function getArguments()
+    protected function getArguments(): array
     {
         return [
             ['module', InputArgument::OPTIONAL, 'The name of module will be used.'],
@@ -102,7 +102,7 @@ class MigrateRollbackCommand extends Command
      *
      * @return array
      */
-    protected function getOptions()
+    protected function getOptions(): array
     {
         return [
             ['direction', 'd', InputOption::VALUE_OPTIONAL, 'The direction of ordering.', 'desc'],

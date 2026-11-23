@@ -20,7 +20,7 @@ class ModuleDeleteCommand extends Command
         return 0;
     }
 
-    protected function getArguments()
+    protected function getArguments(): array
     {
         return [
             ['module', InputArgument::REQUIRED, 'The name of module to delete.'],

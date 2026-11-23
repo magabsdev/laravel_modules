@@ -13,7 +13,7 @@ class TestMakeCommand extends GeneratorCommand
 {
     use ModuleCommandTrait;
 
-    protected $argumentName = 'name';
+    protected string $argumentName = 'name';
 
     protected $name = 'module:make-test';
 

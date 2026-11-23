@@ -39,7 +39,7 @@ class DumpCommand extends Command
         return 0;
     }
 
-    public function dump($module)
+    public function dump($module): void
     {
         $module = $this->laravel['modules']->findOrFail($module);
 
@@ -55,7 +55,7 @@ class DumpCommand extends Command
      *
      * @return array
      */
-    protected function getArguments()
+    protected function getArguments(): array
     {
         return [
             ['module', InputArgument::OPTIONAL, 'Module name.'],

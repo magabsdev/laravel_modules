@@ -37,7 +37,7 @@ class ListCommand extends Command
      *
      * @return array
      */
-    public function getRows()
+    public function getRows(): array
     {
         $rows = [];
 
@@ -80,7 +80,7 @@ class ListCommand extends Command
      *
      * @return array
      */
-    protected function getOptions()
+    protected function getOptions(): array
     {
         return [
             ['only', 'o', InputOption::VALUE_OPTIONAL, 'Types of modules will be displayed.', null],

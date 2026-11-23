@@ -34,7 +34,7 @@ class MigrationMakeCommand extends GeneratorCommand
      *
      * @return array
      */
-    protected function getArguments()
+    protected function getArguments(): array
     {
         return [
             ['name', InputArgument::REQUIRED, 'The migration name will be created.'],
@@ -47,7 +47,7 @@ class MigrationMakeCommand extends GeneratorCommand
      *
      * @return array
      */
-    protected function getOptions()
+    protected function getOptions(): array
     {
         return [
             ['fields', null, InputOption::VALUE_OPTIONAL, 'The specified fields table.', null],
@@ -60,7 +60,7 @@ class MigrationMakeCommand extends GeneratorCommand
      *
      * @return SchemaParser
      */
-    public function getSchemaParser()
+    public function getSchemaParser(): SchemaParser
     {
         return new SchemaParser($this->option('fields'));
     }
@@ -70,7 +70,7 @@ class MigrationMakeCommand extends GeneratorCommand
      *
      * @throws \InvalidArgumentException
      */
-    protected function getTemplateContents()
+    protected function getTemplateContents(): string
     {
         $parser = new NameParser($this->argument('name'));
 
@@ -110,7 +110,7 @@ class MigrationMakeCommand extends GeneratorCommand
     /**
      * @return mixed
      */
-    protected function getDestinationFilePath()
+    protected function getDestinationFilePath(): string
     {
         $path = $this->laravel['modules']->getModulePath($this->getModuleName());
 
@@ -122,7 +122,7 @@ class MigrationMakeCommand extends GeneratorCommand
     /**
      * @return string
      */
-    private function getFileName()
+    private function getFileName(): string
     {
         return date('Y_m_d_His_').$this->getSchemaName();
     }
@@ -130,7 +130,7 @@ class MigrationMakeCommand extends GeneratorCommand
     /**
      * @return array|string
      */
-    private function getSchemaName()
+    private function getSchemaName(): array|string
     {
         return $this->argument('name');
     }
@@ -143,7 +143,7 @@ class MigrationMakeCommand extends GeneratorCommand
         return Str::studly($this->argument('name'));
     }
 
-    public function getClass()
+    public function getClass(): string
     {
         return $this->getClassName();
     }
@@ -160,7 +160,6 @@ class MigrationMakeCommand extends GeneratorCommand
         if (app()->environment() === 'testing') {
             return 0;
         }
-
         return 0;
     }
 }

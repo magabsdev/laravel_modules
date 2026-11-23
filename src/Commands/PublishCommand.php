@@ -54,7 +54,7 @@ class PublishCommand extends Command
      *
      * @param  string  $name
      */
-    public function publish($name)
+    public function publish($name): void
     {
         if ($name instanceof Module) {
             $module = $name;
@@ -75,7 +75,7 @@ class PublishCommand extends Command
      *
      * @return array
      */
-    protected function getArguments()
+    protected function getArguments(): array
     {
         return [
             ['module', InputArgument::OPTIONAL, 'The name of module will be used.'],

@@ -17,7 +17,7 @@ class SupportMakeCommand extends GeneratorCommand
 
     protected $description = 'Generate Support files for the specified module.';
 
-    protected $argumentName = 'module';
+    protected string $argumentName = 'module';
 
     public function getDefaultNamespace(): string
     {

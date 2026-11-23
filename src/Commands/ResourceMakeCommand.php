@@ -13,7 +13,7 @@ class ResourceMakeCommand extends GeneratorCommand
 {
     use ModuleCommandTrait;
 
-    protected $argumentName = 'name';
+    protected string $argumentName = 'name';
 
     protected $name = 'module:make-resource';
 

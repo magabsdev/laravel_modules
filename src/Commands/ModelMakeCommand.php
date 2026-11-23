@@ -18,7 +18,7 @@ class ModelMakeCommand extends GeneratorCommand
      *
      * @var string
      */
-    protected $argumentName = 'model';
+    protected string $argumentName = 'model';
 
     /**
      * The console command name.
@@ -52,7 +52,7 @@ class ModelMakeCommand extends GeneratorCommand
      *
      * @return string
      */
-    private function createMigrationName()
+    private function createMigrationName(): string
     {
         $pieces = preg_split('/(?=[A-Z])/', $this->argument('model'), -1, PREG_SPLIT_NO_EMPTY);
 
@@ -73,7 +73,7 @@ class ModelMakeCommand extends GeneratorCommand
      *
      * @return array
      */
-    protected function getArguments()
+    protected function getArguments(): array
     {
         return [
             ['model', InputArgument::REQUIRED, 'The name of model will be created.'],
@@ -86,7 +86,7 @@ class ModelMakeCommand extends GeneratorCommand
      *
      * @return array
      */
-    protected function getOptions()
+    protected function getOptions(): array
     {
         return [
             ['fillable', null, InputOption::VALUE_OPTIONAL, 'The fillable attributes.', null],
@@ -97,7 +97,7 @@ class ModelMakeCommand extends GeneratorCommand
     /**
      * Create the migration file with the given model if migration flag was used
      */
-    private function handleOptionalMigrationOption()
+    private function handleOptionalMigrationOption(): void
     {
         if ($this->option('migration') === true) {
             $migrationName = 'create_'.$this->createMigrationName().'_table';
@@ -106,9 +106,9 @@ class ModelMakeCommand extends GeneratorCommand
     }
 
     /**
-     * @return mixed
+     * @return string
      */
-    protected function getTemplateContents()
+    protected function getTemplateContents(): string
     {
         $module = $this->laravel['modules']->findOrFail($this->getModuleName());
 
@@ -125,9 +125,9 @@ class ModelMakeCommand extends GeneratorCommand
     }
 
     /**
-     * @return mixed
+     * @return string
      */
-    protected function getDestinationFilePath()
+    protected function getDestinationFilePath(): string
     {
         $path = $this->laravel['modules']->getModulePath($this->getModuleName());
 
@@ -139,7 +139,7 @@ class ModelMakeCommand extends GeneratorCommand
     /**
      * @return mixed|string
      */
-    private function getModelName()
+    private function getModelName(): mixed
     {
         return Str::studly($this->argument('model'));
     }
@@ -147,7 +147,7 @@ class ModelMakeCommand extends GeneratorCommand
     /**
      * @return string
      */
-    private function getFillable()
+    private function getFillable(): string
     {
         $fillable = $this->option('fillable');
 

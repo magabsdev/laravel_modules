@@ -3,7 +3,7 @@
 namespace absdev\Modules\Commands;
 
 use Illuminate\Console\Command;
-use absdev\Modules\Module;
+use absdev\Modules\Module as Module;
 use Symfony\Component\Console\Input\InputArgument;
 
 class DisableCommand extends Command
@@ -53,7 +53,7 @@ class DisableCommand extends Command
      *
      * @return void
      */
-    public function disableAll()
+    public function disableAll(): void
     {
         /** @var Modules $modules */
         $modules = $this->laravel['modules']->all();
@@ -74,7 +74,7 @@ class DisableCommand extends Command
      *
      * @return array
      */
-    protected function getArguments()
+    protected function getArguments(): array
     {
         return [
             ['module', InputArgument::OPTIONAL, 'Module name.'],

@@ -60,7 +60,7 @@ class MigrateCommand extends Command
     /**
      * Run the migration from the specified module.
      */
-    protected function migrate(Module $module)
+    protected function migrate(Module $module): void
     {
         $path = str_replace(base_path(), '', (new Migrator($module, $this->getLaravel()))->getPath());
 
@@ -85,7 +85,7 @@ class MigrateCommand extends Command
      *
      * @return array
      */
-    protected function getArguments()
+    protected function getArguments(): array
     {
         return [
             ['module', InputArgument::OPTIONAL, 'The name of module will be used.'],
@@ -97,7 +97,7 @@ class MigrateCommand extends Command
      *
      * @return array
      */
-    protected function getOptions()
+    protected function getOptions(): array
     {
         return [
             ['direction', 'd', InputOption::VALUE_OPTIONAL, 'The direction of ordering.', 'asc'],
