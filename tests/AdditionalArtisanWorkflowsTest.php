@@ -62,6 +62,9 @@ class AdditionalArtisanWorkflowsTest extends ModuleTestCase
         self::assertStringEndsWith('_create_bulk_beta_table', $rows->get($rows->count() - 2));
         self::assertStringEndsWith('_create_bulk_alpha_table', $rows->last());
         $this->artisan('module:migrate-status', ['--direction' => 'desc'])->assertSuccessful();
+        $this->artisan('module:migrate-refresh')->assertSuccessful();
+        self::assertTrue(Schema::hasTable('bulk_alpha'));
+        self::assertTrue(Schema::hasTable('bulk_beta'));
 
         $this->artisan('module:migrate-rollback', ['--database' => 'sqlite'])->assertSuccessful();
         self::assertFalse(Schema::hasTable('bulk_alpha'));

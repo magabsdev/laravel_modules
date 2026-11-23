@@ -36,6 +36,8 @@ class ArtisanWorkflowsTest extends ModuleTestCase
             ->expectsTable(['Name', 'Status', 'Order', 'Path'], [['Sample', 'Disabled', 0, $path]])
             ->assertSuccessful();
         $this->artisan('module:enable', ['module' => 'Sample'])->assertSuccessful();
+        $this->artisan('module:enable', ['module' => 'Sample'])
+            ->expectsOutput('Module [Sample] has already enabled.')->assertSuccessful();
         $this->assertDatabaseHas('module_statuses', ['module' => 'Sample', 'enabled' => true]);
         $this->artisan('module:delete', ['module' => 'Sample'])->assertSuccessful();
         self::assertDirectoryDoesNotExist($path);

@@ -60,6 +60,8 @@ class GeneratorCommandsTest extends ModuleTestCase
             'queued job' => ['make-job', 'Jobs/Example.php', 'implements ShouldQueue'],
             'sync job' => ['make-job', 'Jobs/Example.php', 'function handle(', ['--sync' => true]],
             'listener' => ['make-listener', 'Listeners/Example.php', 'class Example'],
+            'queued untyped listener' => ['make-listener', 'Listeners/Example.php', 'implements ShouldQueue', ['--queued' => true]],
+            'synchronous typed listener' => ['make-listener', 'Listeners/Example.php', 'handle(OrderPlaced $event)', ['--event' => 'OrderPlaced']],
             'queued typed listener' => ['make-listener', 'Listeners/Example.php', 'ShouldQueue', ['--event' => 'OrderPlaced', '--queued' => true]],
             'mail' => ['make-mail', 'Emails/Example.php', 'extends Mailable'],
             'middleware' => ['make-middleware', 'Http/Middleware/Example.php', 'function handle('],
