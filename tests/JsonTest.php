@@ -47,6 +47,20 @@ class JsonTest extends TestCase
         $this->assertTrue($json->get('enabled'));
     }
 
+    public function test_updates_and_saves_manifest_while_preserving_unrelated_attributes(): void
+    {
+        file_put_contents($this->filename, '{"name":"Example","enabled":true,"nested":{"count":2}}');
+        $json = Json::make($this->filename);
+        self::assertSame('Example', $json->name);
+        self::assertSame('fallback', $json->get('missing', 'fallback'));
+        self::assertTrue($json->has('nested'));
+        self::assertGreaterThan(0, $json->update(['enabled' => false]));
+        self::assertGreaterThan(0, $json->set('version', '1.2.0')->save());
+        self::assertSame([
+            'name' => 'Example', 'enabled' => false, 'nested' => ['count' => 2], 'version' => '1.2.0',
+        ], json_decode((string) $json, true, flags: JSON_THROW_ON_ERROR));
+    }
+
     public function test_rejects_invalid_json(): void
     {
         file_put_contents($this->filename, '{invalid');

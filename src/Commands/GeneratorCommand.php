@@ -21,14 +21,14 @@ abstract class GeneratorCommand extends Command
      *
      * @return string
      */
-    abstract protected function getTemplateContents(): string;
+    abstract protected function getTemplateContents();
 
     /**
      * Get the destination file path.
      *
      * @return string
      */
-    abstract protected function getDestinationFilePath(): string;
+    abstract protected function getDestinationFilePath();
 
     /**
      * Execute the console command.
@@ -81,7 +81,7 @@ abstract class GeneratorCommand extends Command
      * @param  Module  $module
      * @return string
      */
-    public function getClassNamespace($module): string
+    public function getClassNamespace($module)
     {
         $extra = str_replace($this->getClass(), '', $this->argument($this->argumentName));
 
