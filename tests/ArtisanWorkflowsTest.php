@@ -119,7 +119,7 @@ class ArtisanWorkflowsTest extends ModuleTestCase
         $this->assertDatabaseHas('seeded_entries', ['title' => 'seeded entry']);
         $this->artisan('module:migrate-status', ['module' => 'Sample'])->assertSuccessful();
 
-        // The package's legacy Migrator expects the table name as a string.
+        // Also verify the legacy string form of the migration table setting.
         $settings = config('database.migrations');
         config(['database.migrations' => $settings['table']]);
         $this->artisan('module:migrate-rollback', ['module' => 'Sample'])->assertSuccessful();

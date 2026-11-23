@@ -58,7 +58,7 @@ class PublishConfigurationCommand extends Command
      */
     private function publishConfiguration($module)
     {
-        $this->call('Vendors:publish', [
+        $this->call('vendor:publish', [
             '--provider' => $this->getServiceProviderForModule($module),
             '--force' => $this->option('force'),
             '--tag' => ['config'],

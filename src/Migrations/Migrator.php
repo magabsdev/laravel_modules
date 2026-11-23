@@ -220,7 +220,10 @@ class Migrator
      */
     public function table()
     {
-        return $this->laravel['db']->connection($this->database ?: null)->table(config('database.migrations'));
+        $settings = config('database.migrations', 'migrations');
+        $table = is_array($settings) ? ($settings['table'] ?? 'migrations') : $settings;
+
+        return $this->laravel['db']->connection($this->database ?: null)->table($table);
     }
 
     /**

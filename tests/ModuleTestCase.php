@@ -41,6 +41,8 @@ abstract class ModuleTestCase extends TestCase
         $app->useStoragePath($this->sandbox.'/storage');
         $app['config']->set([
             'cache.default' => 'array',
+            'logging.default' => 'single',
+            'logging.channels.single.path' => $this->sandbox.'/laravel.log',
             'app.key' => 'base64:'.base64_encode(random_bytes(32)),
             'session.driver' => 'array',
             'view.compiled' => $this->sandbox.'/views',
