@@ -75,7 +75,7 @@ class PackageIntegrationTest extends ModuleTestCase
         $this->artisan('module:install')->assertSuccessful();
     }
 
-    public function test_install_and_dump_pass_arguments_to_a_local_composer_fixture(): void
+    public function test_install_update_and_dump_pass_arguments_to_a_local_composer_fixture(): void
     {
         $this->app->setBasePath($this->sandbox);
         $module = $this->module('Sample');
@@ -90,6 +90,10 @@ class PackageIntegrationTest extends ModuleTestCase
         try {
             $this->write(base_path('modules.json'), '{"require":[{"name":"vendor/sample","version":"1.2.3"}]}');
             $this->artisan('module:install', ['--no-update' => true, '--timeout' => 10])->assertSuccessful();
+            $this->write(base_path('composer.json'), '{"scripts":{}}');
+            $this->write($module.'/composer.json', '{"require":{"vendor/runtime":"^2.0"},"require-dev":{"vendor/dev":"^3.0"}}');
+            $this->artisan('module:install', ['name' => 'vendor/sample', 'version' => '2.0.0'])->assertSuccessful();
+            $this->artisan('module:dump')->assertSuccessful();
             $this->artisan('module:dump', ['module' => 'Sample'])->assertSuccessful();
         } finally {
             putenv($previousPath === false ? 'PATH' : 'PATH='.$previousPath);
@@ -98,6 +102,10 @@ class PackageIntegrationTest extends ModuleTestCase
 
         self::assertSame([
             realpath($this->sandbox).'|require vendor/sample:1.2.3',
+            realpath($this->sandbox).'|require vendor/sample:2.0.0',
+            realpath($this->sandbox).'|require vendor/runtime:^2.0',
+            realpath($this->sandbox).'|require --dev vendor/dev:^3.0',
+            realpath($module).'|dump -o -n -q',
             realpath($module).'|dump -o -n -q',
         ], file($calls, FILE_IGNORE_NEW_LINES));
     }
