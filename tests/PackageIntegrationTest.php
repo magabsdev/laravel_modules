@@ -110,6 +110,43 @@ class PackageIntegrationTest extends ModuleTestCase
         ], file($calls, FILE_IGNORE_NEW_LINES));
     }
 
+    public function test_git_install_passes_explicit_destination_and_branch_to_the_local_process(): void
+    {
+        $this->app->setBasePath($this->sandbox);
+        $bin = $this->sandbox.'/bin';
+        $log = $this->sandbox.'/git-calls.log';
+        $destination = $this->sandbox.'/custom-destination';
+        $this->write($bin.'/git', <<<'SH'
+#!/bin/sh
+set -eu
+printf '%s|%s\n' "$(pwd -P)" "$*" >> "$(dirname "$0")/../git-calls.log"
+if [ "$1" = clone ]; then
+    mkdir -p "$3"
+fi
+SH);
+        chmod($bin.'/git', 0700);
+
+        $path = getenv('PATH');
+        putenv('PATH='.$bin.PATH_SEPARATOR.$path);
+        try {
+            $this->artisan('module:install', [
+                'name' => 'vendor/sample',
+                'version' => 'release',
+                '--type' => 'github-https',
+                '--path' => $destination,
+                '--no-update' => true,
+            ])->assertSuccessful();
+        } finally {
+            putenv($path === false ? 'PATH' : 'PATH='.$path);
+        }
+
+        self::assertDirectoryExists($destination);
+        self::assertSame([
+            realpath($this->sandbox).'|clone https://github.com/vendor/sample.git '.$destination,
+            realpath($destination).'|checkout release',
+        ], file($log, FILE_IGNORE_NEW_LINES));
+    }
+
     public function test_updating_module_merges_composer_scripts_without_duplicates(): void
     {
         $this->app->setBasePath($this->sandbox);
