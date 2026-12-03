@@ -63,6 +63,15 @@ By default, the module classes are not loaded automatically. You can autoload yo
 
 
 
+## Release workflow
+
+Push commits and release tags to [Gitea](https://git.absdev.net/mag/laravel_modules).
+After the main-branch CI run passes, tag that commit on Gitea. Gitea pushes the
+tag to the [GitHub mirror](https://github.com/magabsdev/laravel_modules), whose
+push webhook triggers [Packagist](https://packagist.org/packages/absdev/laravel-modules).
+
+Check the mirror and Packagist before using a new version in a consuming application.
+
 ## Credits
 - [Nicolas Widart](https://github.com/nwidart)
 - [gravitano](https://github.com/gravitano)
