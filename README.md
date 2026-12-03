@@ -31,6 +31,17 @@ Optionally, publish the package's configuration file by running:
 php artisan vendor:publish --provider="absdev\Modules\LaravelModulesServiceProvider"
 ```
 
+Run the package migrations and add discovered modules to the status table:
+
+```bash
+php artisan migrate
+php artisan module:sync-statuses
+```
+
+Run `php artisan module:sync-statuses --update-metadata` to also refresh the
+description, version, and sort order from module manifests. Both modes preserve
+the enabled state of existing modules and keep rows for modules absent from disk.
+
 ### Autoloading
 
 By default, the module classes are not loaded automatically. You can autoload your modules using `psr-4`. For example:
@@ -40,7 +51,7 @@ By default, the module classes are not loaded automatically. You can autoload yo
   "autoload": {
     "psr-4": {
       "App\\": "app/",
-      "Modules\\": "Modules/"
+      "Modules\\": "modules/"
     }
   }
 }

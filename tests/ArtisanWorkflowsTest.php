@@ -140,16 +140,42 @@ class ArtisanWorkflowsTest extends ModuleTestCase
 
     public function test_sync_statuses_is_idempotent_and_preserves_existing_rows(): void
     {
+        $this->artisan('module:sync-statuses')
+            ->expectsOutput('The module_statuses table does not exist. Run php artisan migrate first.')
+            ->assertFailed();
+
         $this->migrateStatuses();
-        $this->app->setBasePath($this->sandbox);
-        $this->artisan('module:sync-statuses')->assertFailed();
-        $this->app['files']->ensureDirectoryExists($this->sandbox.'/Modules');
-        $this->artisan('module:sync-statuses')->expectsOutput('No modules were found in the Modules directory.')->assertSuccessful();
-        $this->module('Sample');
-        $this->artisan('module:sync-statuses')->expectsOutput('Added module: Sample')->assertSuccessful();
+        $this->artisan('module:sync-statuses')
+            ->expectsOutput('No module manifests were found in the configured scan paths.')
+            ->assertSuccessful();
+
+        $this->app['files']->ensureDirectoryExists($this->sandbox.'/Modules/NotAModule');
+        $this->module('Sample', ['version' => '1.0.0', 'description' => 'First release', 'order' => 3]);
+        $this->artisan('module:sync-statuses')
+            ->expectsOutput('Module sync complete. 1 added, 0 updated, 0 unchanged.')
+            ->assertSuccessful();
+
         $this->repository()->disable('Sample');
-        $this->artisan('module:sync-statuses')->expectsOutput('Already exists: Sample')->assertSuccessful();
-        $this->assertDatabaseHas('module_statuses', ['module' => 'Sample', 'enabled' => false]);
+        $this->module('Sample', ['version' => '2.0.0', 'description' => 'Second release', 'order' => 5]);
+        $this->artisan('module:sync-statuses')
+            ->expectsOutput('Module sync complete. 0 added, 0 updated, 1 unchanged.')
+            ->assertSuccessful();
+        $this->assertDatabaseHas('module_statuses', ['module' => 'Sample', 'enabled' => false, 'version' => '1.0.0']);
+
+        $this->artisan('module:sync-statuses', ['--update-metadata' => true])
+            ->expectsOutput('Module sync complete. 0 added, 1 updated, 0 unchanged.')
+            ->assertSuccessful();
+        $this->assertDatabaseHas('module_statuses', [
+            'module' => 'Sample',
+            'enabled' => false,
+            'description' => 'Second release',
+            'version' => '2.0.0',
+            'sort_order' => 5,
+        ]);
+
+        $this->artisan('module:sync-statuses', ['--update-metadata' => true])
+            ->expectsOutput('Module sync complete. 0 added, 0 updated, 1 unchanged.')
+            ->assertSuccessful();
         $this->assertDatabaseCount('module_statuses', 1);
     }
 

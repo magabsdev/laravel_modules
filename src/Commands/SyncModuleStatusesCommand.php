@@ -4,100 +4,44 @@ declare(strict_types=1);
 
 namespace absdev\Modules\Commands;
 
-use Illuminate\Console\Command;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\File;
+use absdev\Modules\Contracts\RepositoryInterface;
 use absdev\Modules\DevelopmentSupport\Entities\ModuleStatus;
+use absdev\Modules\Support\DatabaseModuleRegistry;
+use Illuminate\Console\Command;
 
-
-/**
- * Class SyncModuleStatusesCommand
- *
- * Scans the Modules directory and ensures each module has a record
- * in the module_statuses table.
- */
 class SyncModuleStatusesCommand extends Command
 {
-    /**
-     * The console command name and signature.
-     *
-     * @var string
-     */
-    protected $signature = 'module:sync-statuses';
+    protected $signature = 'module:sync-statuses
+        {--update-metadata : Refresh description, version, and order from module manifests}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Scan the Modules directory and add missing modules to the module_statuses table';
+    protected $description = 'Add discovered modules to the module_statuses table';
 
-    /**
-     * Execute the console command.
-     *
-     * @return int
-     */
-    public function handle(): int
+    public function handle(RepositoryInterface $modules, DatabaseModuleRegistry $registry): int
     {
-        $modulesPath = base_path('Modules');
+        $status = new ModuleStatus;
 
-        if (! File::exists($modulesPath)) {
-            $this->error('Modules directory does not exist: ' . $modulesPath);
+        if (! $status->getConnection()->getSchemaBuilder()->hasTable($status->getTable())) {
+            $this->error('The module_statuses table does not exist. Run php artisan migrate first.');
 
             return self::FAILURE;
         }
 
-        /** @var Collection<int, string> $moduleNames */
-        $moduleNames = $this->getModuleNames($modulesPath);
-
-        if ($moduleNames->isEmpty()) {
-            $this->warn('No modules were found in the Modules directory.');
+        $discovered = $modules->scan();
+        if ($discovered === []) {
+            $this->info('No module manifests were found in the configured scan paths.');
 
             return self::SUCCESS;
         }
 
-        $createdCount = 0;
-
-        foreach ($moduleNames as $moduleName) {
-            $moduleStatus = ModuleStatus::firstOrCreate(
-                ['module' => $moduleName],
-                ['enabled' => true]
-            );
-
-            if ($moduleStatus->wasRecentlyCreated) {
-                $createdCount++;
-
-                $this->line(sprintf('Added module: %s', $moduleName));
-            } else {
-                $this->line(sprintf('Already exists: %s', $moduleName));
-            }
-        }
+        $counts = $registry->syncStatuses($discovered, (bool) $this->option('update-metadata'));
 
         $this->info(sprintf(
-            'Module sync complete. %d module(s) found, %d new record(s) added.',
-            $moduleNames->count(),
-            $createdCount
+            'Module sync complete. %d added, %d updated, %d unchanged.',
+            $counts['added'],
+            $counts['updated'],
+            $counts['unchanged'],
         ));
 
         return self::SUCCESS;
-    }
-
-    /**
-     * Get all module directory names from the Modules path.
-     *
-     * @param string $modulesPath
-     * @return Collection<int, string>
-     */
-    protected function getModuleNames(string $modulesPath): Collection
-    {
-        return collect(File::directories($modulesPath))
-            ->map(static function (string $directory): string {
-                return basename($directory);
-            })
-            ->filter(static function (string $moduleName): bool {
-                return $moduleName !== '';
-            })
-            ->sort()
-            ->values();
     }
 }

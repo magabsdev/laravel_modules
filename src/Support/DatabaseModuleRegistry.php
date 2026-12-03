@@ -146,21 +146,56 @@ class DatabaseModuleRegistry
 
     public function syncMissingStatuses(): void
     {
-        foreach ($this->modules->all() as $module) {
-            ModuleStatus::query()->firstOrCreate(
+        $this->syncStatuses($this->modules->all());
+    }
+
+    /** @return array{added: int, updated: int, unchanged: int} */
+    public function syncStatuses(iterable $modules, bool $updateMetadata = false): array
+    {
+        $counts = ['added' => 0, 'updated' => 0, 'unchanged' => 0];
+
+        foreach ($modules as $module) {
+            $manifestMetadata = [
+                'description' => $this->safeDescription($module),
+                'version' => $this->moduleVersion($module),
+                'sort_order' => $module->get('order'),
+            ];
+
+            $status = ModuleStatus::query()->firstOrCreate(
                 ['module' => $module->getName()],
                 [
                     'enabled' => $module->isEnabled(),
-                    'description' => $this->safeDescription($module),
-                    'version' => $this->moduleVersion($module),
+                    'description' => $manifestMetadata['description'],
+                    'version' => $manifestMetadata['version'],
                     'icon' => $this->defaultIcon($module),
                     'category' => $this->defaultCategory($module),
                     'vendor_type' => $this->defaultVendorType($module),
                     'author' => $this->author($module),
-                    'sort_order' => (int) $module->get('order', 0),
+                    'sort_order' => (int) ($manifestMetadata['sort_order'] ?? 0),
                 ]
             );
+
+            if ($status->wasRecentlyCreated) {
+                $counts['added']++;
+
+                continue;
+            }
+
+            if ($updateMetadata) {
+                $status->fill(array_filter($manifestMetadata, static fn ($value): bool => $value !== null));
+
+                if ($status->isDirty()) {
+                    $status->save();
+                    $counts['updated']++;
+
+                    continue;
+                }
+            }
+
+            $counts['unchanged']++;
         }
+
+        return $counts;
     }
 
     protected function mapModule(Module $module, ?ModuleStatus $status, bool $withDetails = false): array

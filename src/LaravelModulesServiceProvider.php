@@ -19,14 +19,6 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
         $this->loadMigrationsFrom(__DIR__.'/database/migrations');
         $this->loadViewsFrom(__DIR__.'/resources/views', 'modules-control');
 
-        $this->publishes([
-            __DIR__.'/database/migrations' => database_path('migrations'),
-        ], 'modules-migrations');
-
-        $this->publishes([
-            __DIR__ . '/database/Seeders' => database_path('seeders/vendor/modules'),
-        ], 'modules-seeders');
-
         if ($this->app['config']->get('modules.admin.enabled', true)) {
             $this->loadRoutesFrom(__DIR__.'/routes/web.php');
         }
